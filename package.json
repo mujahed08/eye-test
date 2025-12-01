@@ -1,0 +1,21 @@
+{
+  "name": "eye-test",
+  "version": "1.0.0",
+  "description": "Eye test slide HTML presentation",
+  "keywords": [
+    "Eye",
+    "Test",
+    "Vision"
+  ],
+  "license": "ISC",
+  "author": "Mohammed Mujahed Khan",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "server"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "expressjs": "^1.0.1"
+  }
+}

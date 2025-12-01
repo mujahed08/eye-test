@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eye Chart Test</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            margin: 0;
+            overflow: hidden; /* Prevent scrolling */
+        }
+        .slide-container {
+            width: 90vw; /* Fluid width */
+            max-width: 1280px; /* Max width for larger screens */
+            height: 70vh; /* Fluid height */
+            background-color: white;
+            border-radius: 1rem; /* Rounded corners */
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: black;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .slide.active {
+            opacity: 1;
+        }
+        .slide-text {
+            font-size: 10vw; /* Responsive font size */
+            line-height: 1;
+            white-space: pre-wrap; /* Preserve line breaks for instructions */
+        }
+
+        /* Adjust font size for specific slides to mimic eye chart scaling */
+        .slide:nth-child(2) .slide-text { font-size: 35vw; } /* E - largest */
+        .slide:nth-child(3) .slide-text { font-size: 25vw; } /* 20/100 FP */
+        .slide:nth-child(4) .slide-text { font-size: 20vw; } /* 20/80 TOZ */
+        .slide:nth-child(5) .slide-text { font-size: 16vw; } /* 20/63 LPED */
+        .slide:nth-child(6) .slide-text { font-size: 13vw; } /* 20/50 PECFD */
+        .slide:nth-child(7) .slide-text { font-size: 10vw; } /* 20/40 EDFCZP */
+        .slide:nth-child(8) .slide-text { font-size: 8vw; } /* 20/32 FELOPZD */
+        .slide:nth-child(9) .slide-text { font-size: 6vw; } /* 20/25 DEFPOTEC */
+        .slide:nth-child(10) .slide-text { font-size: 5vw; } /* 20/20 LEFODPCT */
+
+        /* Specific styling for the instruction slide */
+        .slide:first-child .slide-text {
+            font-size: 2.5vw; /* Smaller font for instructions */
+            padding: 2rem;
+            line-height: 1.5;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .nav-button {
+            padding: 0.75rem 1.5rem;
+            background-color: #3b82f6; /* Blue */
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .nav-button:hover:not(:disabled) {
+            background-color: #2563eb; /* Darker blue */
+            transform: translateY(-2px);
+        }
+        .nav-button:disabled {
+            background-color: #9ca3af; /* Gray for disabled */
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .slide-text {
+                font-size: 15vw; /* Larger font for mobile */
+            }
+            .slide:nth-child(2) .slide-text { font-size: 45vw; }
+            .slide:nth-child(3) .slide-text { font-size: 35vw; }
+            .slide:nth-child(4) .slide-text { font-size: 30vw; }
+            .slide:nth-child(5) .slide-text { font-size: 25vw; }
+            .slide:nth-child(6) .slide-text { font-size: 20vw; }
+            .slide:nth-child(7) .slide-text { font-size: 15vw; }
+            .slide:nth-child(8) .slide-text { font-size: 12vw; }
+            .slide:nth-child(9) .slide-text { font-size: 10vw; }
+            .slide:nth-child(10) .slide-text { font-size: 8vw; }
+
+            .slide:first-child .slide-text {
+                font-size: 4vw; /* Adjust instruction font for mobile */
+            }
+            .nav-button {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide-container {
+                height: 60vh;
+            }
+            .slide:first-child .slide-text {
+                font-size: 5vw; /* Further adjust instruction font for smaller mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Slide 1: Instructions -->
+        <div class="slide active" id="slide-0">
+            <p class="slide-text">
+                Print on 8.5" x 11" paper.<br>
+                Place chart 10 feet away.
+            </p>
+        </div>
+        <!-- Eye Chart Slides -->
+        <div class="slide" id="slide-1">
+            <p class="slide-text">E</p>
+        </div>
+        <div class="slide" id="slide-2">
+            <p class="slide-text">F P</p>
+        </div>
+        <div class="slide" id="slide-3">
+            <p class="slide-text">T O Z</p>
+        </div>
+        <div class="slide" id="slide-4">
+            <p class="slide-text">L P E D</p>
+        </div>
+        <div class="slide" id="slide-5">
+            <p class="slide-text">P E C F D</p>
+        </div>
+        <div class="slide" id="slide-6">
+            <p class="slide-text">E D F C Z P</p>
+        </div>
+        <div class="slide" id="slide-7">
+            <p class="slide-text">F E L O P Z D</p>
+        </div>
+        <div class="slide" id="slide-8">
+            <p class="slide-text">D E F P O T E C</p>
+        </div>
+        <div class="slide" id="slide-9">
+            <p class="slide-text">L E F O D P C T</p>
+        </div>
+    </div>
+
+    <div class="navigation-buttons">
+        <button id="prevBtn" class="nav-button">Previous</button>
+        <button id="nextBtn" class="nav-button">Next</button>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentSlide = 0;
+
+        // Function to show a specific slide
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            updateButtons();
+        }
+
+        // Function to update the state of navigation buttons
+        function updateButtons() {
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+        }
+
+        // Event listener for the "Previous" button
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        });
+
+        // Event listener for the "Next" button
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        });
+
+        // Initialize the presentation on load
+        window.onload = function() {
+            showSlide(currentSlide);
+        };
+    </script>
+</body>
+</html>
